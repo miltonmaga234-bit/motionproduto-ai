@@ -40,9 +40,15 @@ a{color:#35e08a}
 <label>Instrução personalizada (opcional)</label><input id="custom" placeholder="Ex.: mostrar abrindo e fechando">
 </section>
 
-<section class="card"><h2>Leitura com Gemini grátis</h2>
-<p class="hint">Pegue chave grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (sem cartão). Fica salva só neste navegador.</p>
-<label>Chave Gemini</label><input id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave grátis">
+<section class="card"><h2>Leitura grátis — escolhe o provedor</h2>
+<p class="hint">3 opções grátis, sem cartão. Se uma falhar, troca pra outra. Chave fica salva só neste navegador.</p>
+<label>Provedor de leitura</label><select id="provider">
+<option value="gemini">Gemini (Google AI Studio)</option>
+<option value="groq">Groq (rápido)</option>
+<option value="openrouter">OpenRouter (modelos free)</option>
+</select>
+<p class="hint" id="providerHelp"></p>
+<label id="keyLabel">Chave</label><input id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave grátis">
 <button id="saveKey" class="secondary">Salvar chave</button>
 <button id="analyzeBtn" class="primary" disabled>🔍 Analisar produto</button>
 <button id="manualBtn" class="secondary">Sem chave? Preencher ficha manualmente</button>
@@ -97,8 +103,17 @@ decoracao:"Start with an empty beautiful matching room corner, real hands place 
 function status(msg,cls){const s=$("status");s.style.display="block";s.className=cls||"";s.textContent=msg}
 function ficha(){const o={};fields.forEach(f=>o[f]=$("f_"+f).value.trim());return o}
 function setFicha(o){fields.forEach(f=>{if(o&&o[f]!=null)$("f_"+f).value=o[f]});if(o&&o.categoria&&!TECHNIQUES[o.categoria])$("f_categoria").value="kit"}
-$("apiKey").value=localStorage.getItem("mp_gemini_key")||"";
-$("saveKey").onclick=()=>{localStorage.setItem("mp_gemini_key",$("apiKey").value.trim());status("Chave salva neste navegador.","ok")};
+const PROVIDERS={
+gemini:{name:"Gemini",store:"mp_gemini_key",help:'Chave grátis: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → Create API key. Sem cartão.'},
+groq:{name:"Groq",store:"mp_groq_key",help:'Chave grátis: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> → Create API Key. Sem cartão, leitura rápida.'},
+openrouter:{name:"OpenRouter",store:"mp_openrouter_key",help:'Chave grátis: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> → Create Key. Usa modelo free, sem cartão.'}};
+function curProvider(){return PROVIDERS[$("provider").value]||PROVIDERS.gemini}
+function refreshProvider(){const p=curProvider();$("providerHelp").innerHTML=p.help;
+$("keyLabel").textContent="Chave "+p.name;$("apiKey").value=localStorage.getItem(p.store)||"";
+localStorage.setItem("mp_provider",$("provider").value)}
+$("provider").value=localStorage.getItem("mp_provider")||"gemini";refreshProvider();
+$("provider").onchange=refreshProvider;
+$("saveKey").onclick=()=>{localStorage.setItem(curProvider().store,$("apiKey").value.trim());status("Chave "+curProvider().name+" salva neste navegador.","ok")};
 $("pickBtn").onclick=()=>$("file").click();
 $("file").onchange=e=>{const file=e.target.files[0];if(!file)return;imgMime=file.type||"image/jpeg";
 const r=new FileReader();r.onload=()=>{const url=r.result;imgData=url.split(",")[1];
@@ -106,22 +121,48 @@ $("preview").src=url;$("preview").style.display="block";$("previewEmpty").style.
 $("analyzeBtn").disabled=false;status("Foto carregada. Agora toca Analisar produto.","ok")};r.readAsDataURL(file)};
 $("manualBtn").onclick=()=>{$("fichaCard").scrollIntoView({behavior:"smooth"});status("Preenche a ficha e toca Gerar 3 prompts.","ok")};
 $("analyzeBtn").onclick=async()=>{
-const key=$("apiKey").value.trim()||localStorage.getItem("mp_gemini_key")||"";
-if(!key)return status("Cola tua chave Gemini grátis primeiro, ou usa modo manual.","err");
+const prov=$("provider").value,p=curProvider();
+const key=$("apiKey").value.trim()||localStorage.getItem(p.store)||"";
+if(!key)return status("Cola tua chave "+p.name+" grátis primeiro, troca de provedor, ou usa modo manual.","err");
 if(!imgData)return status("Escolhe uma foto primeiro.","err");
-localStorage.setItem("mp_gemini_key",key);$("analyzeBtn").disabled=true;status("Lendo produto com Gemini...");
+localStorage.setItem(p.store,key);$("analyzeBtn").disabled=true;status("Lendo produto com "+p.name+"...");
 const ask=`Analise a foto do produto com precisão absoluta. Responda SOMENTE JSON válido, sem markdown, com chaves: nome,categoria,pecas,cores,material,formato,tamanhos,ambiente,detalhes,uso,beneficio,objetos,tecnica. categoria deve ser uma destas: kit,organizador,eletro,cozinha,limpeza,movel,roupa,beleza,decoracao. Descreva cores/material/formato/tamanhos exatamente como na foto, sem inventar nada. objetos = objetos realistas de cena combinando. tecnica = técnica de vídeo recomendada em português curto.`;
-try{
+async function callGemini(){
 const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+encodeURIComponent(key),{
 method:"POST",headers:{"Content-Type":"application/json"},
 body:JSON.stringify({contents:[{parts:[{text:ask},{inline_data:{mime_type:imgMime,data:imgData}}]}],
 generationConfig:{temperature:0.2,responseMimeType:"application/json"}})});
-const data=await res.json();
-if(!res.ok)throw new Error((data.error&&data.error.message)||("Erro "+res.status));
-let text=data.candidates[0].content.parts.map(p=>p.text||"").join("").replace(/```json|```/g,"").trim();
-setFicha(JSON.parse(text));status("Produto lido! Confere a ficha e gera os prompts.","ok");
+const data=await res.json().catch(()=>({}));
+if(!res.ok)throw new Error(errMsg(res.status,data));
+return data.candidates[0].content.parts.map(x=>x.text||"").join("")}
+async function callOpenAICompat(url,model,extraHeaders){
+const res=await fetch(url,{method:"POST",
+headers:Object.assign({"Content-Type":"application/json","Authorization":"Bearer "+key},extraHeaders||{}),
+body:JSON.stringify({model:model,temperature:0.2,messages:[{role:"user",content:[
+{type:"text",text:ask},
+{type:"image_url",image_url:{url:"data:"+imgMime+";base64,"+imgData}}]}]})});
+const data=await res.json().catch(()=>({}));
+if(!res.ok)throw new Error(errMsg(res.status,data));
+return data.choices[0].message.content}
+function errMsg(code,data){
+const m=(data&&data.error&&(data.error.message||data.error))||"";
+if(code===400)return "Pedido recusado (400): "+m+" — foto pode estar grande demais, tenta foto menor.";
+if(code===401||code===403)return "Chave inválida ou sem permissão ("+code+"): "+m+" — confere se colou a chave inteira do "+p.name+".";
+if(code===429)return "Limite grátis atingido (429): espera um pouco ou troca de provedor aí em cima.";
+if(code>=500)return "Servidor do "+p.name+" falhou ("+code+"): tenta de novo ou troca de provedor.";
+return "Erro "+code+": "+m}
+try{
+let text;
+if(prov==="groq")text=await callOpenAICompat("https://api.groq.com/openai/v1/chat/completions","meta-llama/llama-4-scout-17b-16e-instruct");
+else if(prov==="openrouter")text=await callOpenAICompat("https://openrouter.ai/api/v1/chat/completions","google/gemini-2.0-flash-exp:free",{"HTTP-Referer":location.href,"X-Title":"MotionProduto AI"});
+else text=await callGemini();
+text=String(text).replace(/```json|```/g,"").trim();
+const a=text.indexOf("{"),b=text.lastIndexOf("}");
+if(a<0||b<0)throw new Error("A IA não devolveu a ficha. Tenta de novo ou troca de provedor.");
+setFicha(JSON.parse(text.slice(a,b+1)));
+status("Produto lido com "+p.name+"! Confere a ficha e gera os prompts.","ok");
 $("fichaCard").scrollIntoView({behavior:"smooth"});
-}catch(err){status("Erro na leitura: "+err.message+"\nConfere a chave ou preenche manualmente.","err")}
+}catch(err){status("Erro na leitura ("+p.name+"): "+err.message+"\nTroca de provedor ou preenche manualmente — a ficha manual funciona igual.","err")}
 finally{$("analyzeBtn").disabled=false}};
 function lock(f){return `Use the exact product from the reference image: ${f.nome||"the product"}. STRICT PRODUCT FIDELITY: preserve exact design, format, proportions, relative sizes (${f.tamanhos||"as shown"}), quantity of pieces (${f.pecas||"as shown"}), exact colors (${f.cores||"as shown"}), material (${f.material||"as shown"}), shape (${f.formato||"as shown"}) and details (${f.detalhes||"all original details"}). NEVER change colors, materials, dimensions, structure, quantity or appearance. No extra pieces, no deformation.`}
 function base(f){return `Highly realistic professional 9:16 vertical product demonstration video, 8-10 seconds, 1080x1920. ${lock(f)} Environment: ${f.ambiente||"beautiful clean matching home environment"}. Bright neutral cool-white fluorescent lighting, evenly illuminated. Absolutely NO yellow/warm lighting, candles, incandescent bulbs or orange cast; the product's natural colors stay intact. Use: ${f.uso||"real product use"}. Benefit shown visually: ${f.beneficio||"practical benefit"}. Scene objects: ${f.objetos||"realistic matching objects"}. ${$("custom").value.trim()?"Extra instruction: "+$("custom").value.trim()+". ":""}No voice, no narration, no music, no subtitles, no text, no invented logos, no watermark, no artificial/deformed hands, no duplicated hands or objects. Ultra-realistic premium commercial quality.`}
