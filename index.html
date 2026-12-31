@@ -1,113 +1,132 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f14">
-<title>MotionProduto AI — Foto vira prompt de vídeo</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050807"><title>MotionProduto AI ELITE — Foto vira vídeo que vende</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f14;color:#f2f5f7}
-header{padding:20px 16px 8px;text-align:center}h1{margin:0;font-size:30px}h1 span{color:#35e08a}.sub{color:#aeb9c2;margin:6px 0 0}
-main{max-width:720px;margin:auto;padding:14px 14px 60px}.card{background:#141b23;border:1px solid #243140;border-radius:18px;padding:16px;margin:14px 0}
-button{width:100%;border:0;border-radius:14px;padding:17px;font-size:18px;font-weight:800;cursor:pointer;margin:8px 0}
-.primary{background:#35e08a;color:#06130c}.secondary{background:#22303f;color:#fff}.ghost{background:transparent;color:#35e08a;border:2px solid #35e08a}
-#previewWrap{aspect-ratio:9/16;max-height:560px;margin:auto;background:#0e151d;border:2px dashed #334557;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8fa0ae;text-align:center;padding:16px}
-#preview{width:100%;height:100%;object-fit:contain;display:none}.hint{color:#aeb9c2;font-size:14px;line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;padding:12px 16px;font-size:15px;border-radius:999px;background:#22303f;color:#fff;margin:0}
-.chips button.on{background:#35e08a;color:#06130c}
-.prompt{background:#0e151d;border:1px solid #2b3d4f;border-radius:14px;padding:14px;margin:12px 0}.prompt h3{margin:0 0 4px}.prompt p{color:#aeb9c2;margin:0 0 10px}
-.prompt textarea{width:100%;min-height:190px;padding:14px;border-radius:12px;border:1px solid #334557;background:#0b1118;color:#fff;font-size:14px;line-height:1.45}
-.hist{border-top:1px solid #243140;padding:12px 0}.hist button{padding:12px;font-size:15px}
-</style>
-</head>
-<body>
-<header><h1>Motion<span>Produto</span> AI</h1><p class="sub">Escolhe a foto → 3 prompts prontos. Sem preencher nada.</p>
-<button id="installBtn" class="ghost" style="max-width:420px;display:none">📲 Instalar aplicativo</button>
-<p class="hint" id="installHint"></p></header>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -100px,#0d3b24,#050807 60%);color:#f2fff7}
+header{padding:26px 16px 6px;text-align:center}h1{margin:0;font-size:34px;letter-spacing:.5px}h1 span{color:#2dff8f;text-shadow:0 0 18px #2dff8f88}.elite{display:inline-block;background:#2dff8f;color:#04140a;font-weight:900;border-radius:999px;padding:4px 14px;margin-top:8px;letter-spacing:2px}
+.sub{color:#b7d8c4;margin:10px 0 0}main{max-width:760px;margin:auto;padding:14px 14px 70px}
+.card{background:linear-gradient(180deg,#0d1712,#0a120e);border:1px solid #1f4d33;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 0 0 1px #000,0 12px 34px #0008}
+h2{margin:4px 0 12px}button{width:100%;border:0;border-radius:16px;padding:19px;font-size:19px;font-weight:900;cursor:pointer;margin:8px 0}
+.primary{background:linear-gradient(90deg,#2dff8f,#19c96f);color:#04140a;box-shadow:0 6px 24px #2dff8f44}.secondary{background:#173626;color:#eafff2;border:1px solid #2b6b47}
+.ghost{background:transparent;color:#2dff8f;border:2px solid #2dff8f}.wa{background:#25d366;color:#04140a}.tg{background:#229ed9;color:#fff}.flow{background:#fff;color:#111}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row button{margin:0}
+#previewWrap{aspect-ratio:9/16;max-height:560px;margin:auto;background:#07100b;border:2px dashed #2b6b47;border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#9fc7ae;text-align:center;padding:16px}
+#preview{width:100%;height:100%;object-fit:contain;display:none}.hint{color:#a9cbb6;font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chips button{width:auto;padding:13px 17px;font-size:15px;border-radius:999px;background:#173626;color:#fff;margin:0;border:1px solid #2b6b47}
+.chips button.on{background:#2dff8f;color:#04140a}
+.prompt{background:#07100b;border:1px solid #2b6b47;border-radius:16px;padding:15px;margin:13px 0}.prompt h3{margin:0 0 5px;color:#2dff8f}.prompt p{color:#a9cbb6;margin:0 0 10px}
+textarea{width:100%;min-height:170px;padding:14px;border-radius:12px;border:1px solid #2b6b47;background:#040a06;color:#fff;font-size:14px;line-height:1.5}
+.small{min-height:90px}.hist{border-top:1px solid #1f4d33;padding:13px 0}.hist button{padding:13px;font-size:15px}
+.fav{width:auto!important;padding:10px 16px!important;font-size:15px!important}
+</style></head><body>
+<header><h1>Motion<span>Produto</span> AI</h1><div class="elite">⚡ ELITE</div>
+<p class="sub">Foto da galeria → kit completo pra vender. Sem chave. Sem preencher nada.</p>
+<button id="installBtn" class="ghost" style="max-width:440px;display:none">📲 Instalar aplicativo</button><p class="hint" id="installHint"></p></header>
 <main>
-<section class="card"><h2>Foto do produto</h2>
+<section class="card"><h2>1️⃣ Foto do produto</h2>
 <div id="previewWrap"><span id="previewEmpty">Nenhuma foto ainda<br>Escolha da galeria</span><img id="preview" alt="Produto"></div>
 <input id="file" type="file" accept="image/*" hidden>
 <button id="pickBtn" class="primary">🖼️ Escolher da galeria</button>
-<p class="hint">Só isso. Os 3 prompts aparecem sozinhos, prontos pra copiar e colar junto com essa foto no gerador de vídeo.</p>
+<p class="hint">Só isso: gera 6 prompts + legenda + ganchos + sequência, tudo pronto copiar.</p></section>
+
+<section class="card"><h2>Tipo do produto <span class="hint">(opcional)</span></h2><div class="chips" id="cats"></div>
+<p class="hint">Não precisa tocar. Se tocar, regenera na hora no estilo certo.</p></section>
+
+<section class="card" id="outCard" style="display:none"><h2>2️⃣ Kit ELITE pronto ✅</h2>
+<p class="hint">Se um prompt der errado no gerador, usa outro. Cola junto com a foto do produto.</p>
+<div id="prompts"></div>
+<button id="copyAll" class="primary">📋 Copiar TODOS os prompts</button>
+<div class="row"><button id="shareWa" class="wa">💬 WhatsApp</button><button id="shareTg" class="tg">✈️ Telegram</button></div>
+<button id="openFlow" class="flow">🎬 Abrir Google Flow pra gerar vídeo</button>
+
+<h2 style="margin-top:26px">📝 Legenda pronta</h2><div id="caption"></div>
+<h2 style="margin-top:26px">🎤 3 ganchos de fala</h2><div id="hooks"></div>
+<h2 style="margin-top:26px">🎞️ Sequência em 3 partes</h2><p class="hint">Pra vídeo longo: gera parte 1, 2 e 3 e junta.</p><div id="parts"></div>
+<h2 style="margin-top:26px">🚫 Prompt negativo</h2><p class="hint">Cola no campo “negative prompt” se o gerador tiver.</p><div id="negative"></div>
 </section>
 
-<section class="card"><h2>Tipo do produto <span class="hint">(opcional — só se quiser ajustar)</span></h2>
-<div class="chips" id="cats"></div>
-<p class="hint">Não precisa tocar em nada: o Prompt 1 já se adapta a qualquer produto. Se tocar num tipo, os prompts regeneram na hora.</p>
-</section>
-
-<section class="card" id="outCard" style="display:none"><h2>Seus 3 prompts ✅</h2>
-<p class="hint">Se um der errado no gerador, usa outro. Cola o prompt junto com a foto do produto.</p>
-<div id="prompts"></div><button id="copyAll" class="secondary">Copiar os 3 de uma vez</button></section>
-
+<section class="card"><h2>⭐ Favoritos</h2><div id="favorites"><p class="hint">Nenhum favorito ainda. Toca ⭐ num prompt pra salvar.</p></div></section>
 <section class="card"><h2>Histórico</h2><div id="history"><p class="hint">Nada salvo ainda.</p></div>
 <button id="clearHist" class="ghost">Limpar histórico</button></section>
+<p class="hint" style="text-align:center">MotionProduto AI ELITE • qualquer pessoa pode usar pelo link • instale e compartilhe</p>
 </main>
 <script>
-"use strict";
-const $=id=>document.getElementById(id);
-let lastPrompts=[],category="universal",hasPhoto=false;
+"use strict";const $=id=>document.getElementById(id);
+let lastPrompts=[],category="universal",hasPhoto=false,kit=null;
 const CATS={universal:"⭐ Qualquer produto",kit:"Kit várias peças",unica:"Peça única",eletro:"Eletro",cozinha:"Cozinha",limpeza:"Limpeza",movel:"Móvel grande",roupa:"Roupa",beleza:"Beleza / cabelo"};
-const TECHNIQUES={
-universal:"Start with a completely empty, clean, beautiful surface in a matching home environment. Real feminine hands with natural skin texture enter the frame and, in fast smooth professional timelapse, place the exact product from the reference image (if it has several pieces, place them one by one keeping exact relative sizes), arrange it beautifully, add realistic matching objects around/inside it and demonstrate its real use and benefit. Show the perfect final result. Then REVERSE sequence: hands quickly remove the objects, then remove the product piece by piece in reverse order until the scene is completely empty again.",
-kit:"Start with a completely empty clean countertop. Real feminine hands place each piece one by one in fast smooth timelapse, keeping exact relative sizes, arrange them beautifully, place realistic matching objects inside them, show the final organized result, then REVERSE: remove the objects, then remove the pieces one by one in reverse order until completely empty again.",
-unica:"Real feminine hands place the single product on a clean surface in fast timelapse, open/close it if applicable, organize realistic matching objects inside/around it, rotate it to show every side, show the final result, then REVERSE: remove the objects and take the product away leaving the surface empty.",
-eletro:"Real hands place the appliance, turn it on, show it working for real with its real function and visible result in fast timelapse, close-up on the result, then turn it off and remove it in reverse, leaving the surface clean and empty.",
-cozinha:"Real hands use the product for real preparing and serving food in fast timelapse, clear before-and-after result, close-up on texture and ease of use, then clean and remove everything in reverse leaving a clean empty surface.",
-limpeza:"Start with a visibly dirty surface, real hands use the product exactly as intended in fast timelapse, dirt disappears progressively, final result clean and shining, then remove the product in reverse.",
-movel:"No hands. Cinematic camera movement around the large product in a beautiful matching room, doors/drawers open and close smoothly, the empty room transforms around it, final wide hero shot, then reverse transformation back to the empty room.",
-roupa:"POV two real feminine hands hold and stretch the fabric showing texture and exact design, fast smooth movements, then the garment worn on body neck-down without showing face, natural turns, exact colors and fit preserved.",
-beleza:"Two real feminine hands hold the product large and close to camera, open it, show exact texture, apply it realistically, visible benefit result, close the product and hero shot. Exact packaging and label preserved."
-};
-const LOCK="Use the exact product from the reference image. STRICT PRODUCT FIDELITY: preserve its exact design, format, shape, proportions, relative sizes, quantity of pieces, exact colors, materials, texture, finishing and every original detail exactly as shown in the reference image. NEVER change colors, materials, dimensions, structure, quantity or appearance. No extra pieces, no missing pieces, no deformation, no invented logos or text on the product.";
-const LIGHT="Bright neutral cool-white fluorescent lighting, evenly illuminated, realistic white daylight. Absolutely NO yellow/warm lighting, candles, incandescent bulbs or orange color cast; the product's own natural colors stay exactly intact.";
-const NEVER="No voice, no narration, no music, no subtitles, no text on screen, no invented logos, no watermark, no artificial or deformed hands, no extra or duplicated hands, no duplicated objects.";
-function buildPrompts(cat){const t=TECHNIQUES[cat]||TECHNIQUES.universal;return[
-{title:"Prompt 1 — Principal fiel (com reverso)",use:"O completo: timelapse rápido, mãos reais, ambiente combinando e sequência reversa até esvaziar. Começa por esse.",
-text:`Highly realistic professional 9:16 vertical product demonstration video, 8-10 seconds, 1080x1920. ${LOCK} SCENE: clean beautiful environment matching the product. ${LIGHT} ACTION SEQUENCE: ${t} CAMERA: professional product commercial, fixed elevated three-quarter POV with subtle smooth movements, crisp close-up details, fast timelapse pacing, clean transitions, sharp focus. The product remains visually identical to the reference image in every frame. ${NEVER} Ultra-realistic premium commercial quality.`},
-{title:"Prompt 2 — Rápido e simples",use:"Versão curta pra gerador que erra com prompt longo. Menos ações, mesma fidelidade e reverso.",
-text:`Realistic 9:16 vertical video, 8 seconds. ${LOCK} ${t} ${LIGHT} Fast timelapse, real feminine hands when suitable, clean matching home environment. ${NEVER}`},
-{title:"Prompt 3 — Cinematográfico close-up",use:"Foco em detalhe, textura e benefício. Bom pra anúncio bonito e capa.",
-text:`Highly realistic professional 9:16 vertical product video, 8-10 seconds. ${LOCK} Beautiful clean environment matching the product. ${LIGHT} CINEMATIC VERSION: slow smooth push-in and macro close-ups on texture, material and finishing details, real feminine hands demonstrating the main benefit gently, soft depth of field, final hero shot of the exact product perfectly arranged. Then reverse ending: everything is quickly removed and the scene returns clean and empty. ${NEVER} Ultra-realistic premium commercial quality.`}]}
+const TECH={
+universal:"Start with a completely empty, clean, beautiful surface in a matching home environment. Real feminine hands enter and, in fast smooth professional timelapse, place the exact product (several pieces one by one, exact relative sizes), arrange it beautifully, add realistic matching objects around/inside it and demonstrate its real use and benefit. Show the perfect final result. Then REVERSE: hands quickly remove the objects, then the product piece by piece in reverse order until completely empty again.",
+kit:"Start empty clean countertop. Real feminine hands place each piece one by one in fast timelapse keeping exact relative sizes, arrange beautifully, realistic objects inside, final organized result, then REVERSE removing objects and pieces one by one until empty.",
+unica:"Real feminine hands place the single product, open/close if applicable, organize realistic objects inside/around, rotate showing every side, final result, then REVERSE remove everything leaving surface empty.",
+eletro:"Real hands place appliance, turn on, show real function and visible result in fast timelapse, close-up result, turn off and remove in reverse leaving clean empty surface.",
+cozinha:"Real hands use product preparing/serving food in fast timelapse, clear before-and-after, close-up texture and ease, then clean and remove in reverse.",
+limpeza:"Visibly dirty surface, real hands use product exactly as intended in fast timelapse, dirt disappears progressively, final clean shining result, remove product in reverse.",
+movel:"No hands. Cinematic camera around large product in beautiful matching room, doors/drawers open-close smoothly, empty room transforms, final wide hero shot, reverse transformation to empty room.",
+roupa:"POV two real feminine hands stretch fabric showing texture and exact design, fast smooth movements, then worn on body neck-down no face, natural turns, exact colors/fit.",
+beleza:"Two real feminine hands hold product large close to camera, open it, show exact texture, apply realistically, visible benefit, close and hero shot, exact packaging/label."};
+const LOCK="Use the exact product from the reference image. STRICT PRODUCT FIDELITY: preserve exact design, format, shape, proportions, relative sizes, quantity of pieces, exact colors, materials, texture, finishing and every original detail exactly as shown. NEVER change colors, materials, dimensions, structure, quantity or appearance. No extra/missing pieces, no deformation, no invented logos/text on product.";
+const LIGHT="Bright neutral cool-white fluorescent lighting, evenly illuminated, realistic white daylight. Absolutely NO yellow/warm lighting, candles, incandescent bulbs or orange cast; product natural colors stay intact.";
+const NEVER="No subtitles, no text on screen, no invented logos, no watermark, no artificial/deformed hands, no extra/duplicated hands or objects.";
+const NEG="deformed product, changed colors, changed shape, extra pieces, missing pieces, duplicated objects, deformed hands, extra fingers, extra hands, yellow lighting, warm orange cast, candle light, subtitles, text, watermark, invented logo, blurry, low quality, cartoon, CGI look, face appearing, changing packaging";
+function buildKit(cat){const t=TECH[cat]||TECH.universal;
+const prompts=[
+{title:"1 — Principal fiel (com reverso)",use:"O completo que vende: timelapse, mãos reais, uso, resultado e reverso até esvaziar. Começa por esse.",text:`Highly realistic professional 9:16 vertical product demonstration video, 8-10 seconds, 1080x1920. ${LOCK} Clean beautiful environment matching the product. ${LIGHT} ACTION: ${t} CAMERA: professional commercial, elevated three-quarter POV, subtle smooth moves, crisp close-ups, fast timelapse, sharp focus. Product identical to reference in every frame. No voice, no narration, no music. ${NEVER} Ultra-realistic premium commercial quality.`},
+{title:"2 — Rápido e simples",use:"Curto pra gerador que erra prompt longo. Mesma fidelidade e reverso.",text:`Realistic 9:16 vertical video, 8 seconds. ${LOCK} ${t} ${LIGHT} Fast timelapse, real feminine hands when suitable, clean matching home. No voice, no music. ${NEVER}`},
+{title:"3 — Cinematográfico close-up",use:"Detalhe, textura e benefício. Anúncio bonito e capa.",text:`Highly realistic professional 9:16 vertical product video, 8-10 seconds. ${LOCK} Beautiful clean matching environment. ${LIGHT} Slow smooth push-in, macro close-ups on texture/material/finishing, real feminine hands demonstrating main benefit gently, soft depth of field, final hero shot perfectly arranged, then reverse ending removing everything to clean empty scene. No voice, no music. ${NEVER} Ultra-realistic premium quality.`},
+{title:"4 — UGC influencer falando",use:"Pessoa real apresentando e vendendo com fala. Troca a fala se quiser.",text:`Highly realistic 9:16 vertical UGC product video, 8-10 seconds. ${LOCK} A friendly Brazilian woman influencer in a bright clean home with cool-white fluorescent light holds the exact product large close to camera, smiles and speaks in natural Brazilian Portuguese with perfect lip sync, saying: "Olha isso, gente! Isso aqui facilita demais a vida em casa, eu uso todo dia e não fico sem. Deixei bem aqui embaixo se você quiser conferir." She demonstrates the product briefly while talking, natural gestures, eye contact with camera. ${LIGHT} No subtitles, no text, no music, no watermark, no invented logo. Product identical to reference in every frame.`},
+{title:"5 — POV mãos ASMR (sem voz)",use:"Só mãos e som satisfatório do produto. Viraliza fácil.",text:`Highly realistic 9:16 vertical POV ASMR product video, 8-10 seconds, NO voice, NO narration, NO music, only satisfying real product sounds. ${LOCK} Only two real feminine hands with natural skin texture low in frame. ${t} Cuts and zoom every 1-1.5 seconds, hook drop/pop-in at start, extreme close-ups, in-use timelapse, final hero shot. ${LIGHT} ${NEVER}`},
+{title:"6 — Antes / Depois",use:"Mostra problema e solução. Forte pra limpeza, organização e beleza.",text:`Highly realistic 9:16 vertical before-and-after product video, 8-10 seconds. ${LOCK} FIRST HALF: messy/problem scene matching the product use, dull and disorganized, no product. SECOND HALF: real feminine hands bring the exact product in fast timelapse, use it, and the scene becomes clean, organized and beautiful with clear visible transformation and final hero shot. ${LIGHT} Fast pacing, satisfying transition, sharp focus. No voice, no music. ${NEVER}`}];
+const caption=`Olha que achado incrível 😍✨\nIsso aqui facilita demais a vida em casa!\n💬 Comente GRUPO para receber o link\n#shopee #casa #utilidades #achadinhos #organização`;
+const hooks=["Para tudo e olha isso aqui, porque isso mudou minha rotina em casa!","Eu não acreditava até testar... olha o resultado disso aqui!","Se você sofre com bagunça em casa, esse aqui resolve rapidinho, olha só!"];
+const parts=[
+{title:"Parte 1 — Gancho + entrada",use:"Primeiros segundos que prendem.",text:`9:16 vertical realistic video 8 seconds. ${LOCK} Empty clean matching environment, ${LIGHT} Real feminine hands bring exact product in with fast hook pop-in, place it center, close-up details. No voice, no music. ${NEVER}`},
+{title:"Parte 2 — Uso + benefício",use:"Mostra funcionando de verdade.",text:`9:16 vertical realistic video 8 seconds, same scene/product/hands as part 1. ${LOCK} ${t} Focus on real use and visible benefit, close-ups. ${LIGHT} No voice, no music. ${NEVER}`},
+{title:"Parte 3 — Resultado + reverso",use:"Fecha bonito e esvazia.",text:`9:16 vertical realistic video 8 seconds, same scene/product as previous parts. ${LOCK} Final perfect result hero shot, then REVERSE sequence removing objects and product piece by piece until scene completely empty. ${LIGHT} No voice, no music. ${NEVER}`}];
+return{prompts,caption,hooks,parts,negative:NEG}}
 async function copyText(t,btn){const label=btn.dataset.label||btn.textContent;btn.dataset.label=label;
 try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
 btn.textContent="✅ Copiado!";setTimeout(()=>btn.textContent=label,1800)}
-function generate(save){lastPrompts=buildPrompts(category);const box=$("prompts");box.innerHTML="";
-lastPrompts.forEach((p,i)=>{const d=document.createElement("div");d.className="prompt";
-d.innerHTML="<h3></h3><p></p><textarea readonly></textarea><button class='primary'>📋 Copiar prompt "+(i+1)+"</button>";
-d.querySelector("h3").textContent=p.title;d.querySelector("p").textContent="Pra que serve: "+p.use;
-d.querySelector("textarea").value=p.text;const b=d.querySelector("button");b.dataset.label=b.textContent;
-b.onclick=()=>copyText(p.text,b);box.appendChild(d)});
+function block(parent,title,use,text,btnLabel,fav){const d=document.createElement("div");d.className="prompt";
+d.innerHTML="<h3></h3><p></p><textarea readonly></textarea><button class='primary'></button>"+(fav?"<button class='secondary fav'>⭐ Favoritar</button>":"");
+d.querySelector("h3").textContent=title;d.querySelector("p").textContent=use?"Pra que serve: "+use:"";
+const ta=d.querySelector("textarea");ta.value=text;if(text.length<260)ta.className="small";
+const b=d.querySelector("button");b.textContent=btnLabel;b.dataset.label=btnLabel;b.onclick=()=>copyText(text,b);
+if(fav){const f=d.querySelector(".fav");f.onclick=()=>{const favs=JSON.parse(localStorage.getItem("mp_favs")||"[]");
+favs.unshift({title,text});localStorage.setItem("mp_favs",JSON.stringify(favs.slice(0,50)));renderFavs();f.textContent="⭐ Salvo!"}}
+parent.appendChild(d)}
+function generate(save){kit=buildKit(category);lastPrompts=kit.prompts;
+const box=$("prompts");box.innerHTML="";kit.prompts.forEach((p,i)=>block(box,p.title,p.use,p.text,"📋 Copiar prompt "+(i+1),true));
+$("caption").innerHTML="";block($("caption"),"Legenda + 5 hashtags","Postar junto com o vídeo.",kit.caption,"📋 Copiar legenda",false);
+$("hooks").innerHTML="";kit.hooks.forEach((h,i)=>block($("hooks"),"Gancho "+(i+1),"Fala dos primeiros 3 segundos.",h,"📋 Copiar gancho "+(i+1),false));
+$("parts").innerHTML="";kit.parts.forEach((p,i)=>block($("parts"),p.title,p.use,p.text,"📋 Copiar parte "+(i+1),false));
+$("negative").innerHTML="";block($("negative"),"Prompt negativo","Evita deformação e cor errada.",kit.negative,"📋 Copiar negativo",false);
 $("outCard").style.display="block";
 if(save){const h=JSON.parse(localStorage.getItem("mp_history")||"[]");
-h.unshift({date:new Date().toLocaleString("pt-BR"),category,prompts:lastPrompts});
-localStorage.setItem("mp_history",JSON.stringify(h.slice(0,30)));renderHistory()}}
-Object.keys(CATS).forEach(k=>{const b=document.createElement("button");b.textContent=CATS[k];
-if(k===category)b.className="on";
-b.onclick=()=>{category=k;document.querySelectorAll("#cats button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(hasPhoto)generate(true)};
-$("cats").appendChild(b)});
+h.unshift({date:new Date().toLocaleString("pt-BR"),category});localStorage.setItem("mp_history",JSON.stringify(h.slice(0,30)));renderHistory()}}
+Object.keys(CATS).forEach(k=>{const b=document.createElement("button");b.textContent=CATS[k];if(k===category)b.className="on";
+b.onclick=()=>{category=k;document.querySelectorAll("#cats button").forEach(x=>x.classList.remove("on"));b.classList.add("on");if(hasPhoto)generate(true)};$("cats").appendChild(b)});
 $("pickBtn").onclick=()=>$("file").click();
-$("file").onchange=e=>{const file=e.target.files[0];if(!file)return;
-const r=new FileReader();r.onload=()=>{$("preview").src=r.result;$("preview").style.display="block";
-$("previewEmpty").style.display="none";hasPhoto=true;generate(true);
-$("outCard").scrollIntoView({behavior:"smooth"})};r.readAsDataURL(file)};
-$("copyAll").onclick=e=>copyText(lastPrompts.map(p=>p.title+"\n"+p.text).join("\n\n---\n\n"),e.target);
+$("file").onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
+r.onload=()=>{$("preview").src=r.result;$("preview").style.display="block";$("previewEmpty").style.display="none";hasPhoto=true;generate(true);$("outCard").scrollIntoView({behavior:"smooth"})};r.readAsDataURL(file)};
+function allText(){return kit.prompts.map(p=>p.title+"\n"+p.text).join("\n\n---\n\n")+"\n\nLEGENDA:\n"+kit.caption+"\n\nNEGATIVO:\n"+kit.negative}
+$("copyAll").onclick=e=>copyText(allText(),e.target);
+$("shareWa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(allText()),"_blank");
+$("shareTg").onclick=()=>window.open("https://t.me/share/url?url="+encodeURIComponent(location.href)+"&text="+encodeURIComponent(allText()),"_blank");
+$("openFlow").onclick=()=>window.open("https://flow.google.com","_blank");
+function renderFavs(){const f=JSON.parse(localStorage.getItem("mp_favs")||"[]");const box=$("favorites");
+if(!f.length){box.innerHTML="<p class='hint'>Nenhum favorito ainda. Toca ⭐ num prompt pra salvar.</p>";return}box.innerHTML="";
+f.forEach(item=>block(box,item.title,"Favorito salvo.",item.text,"📋 Copiar favorito",false))}
 function renderHistory(){const h=JSON.parse(localStorage.getItem("mp_history")||"[]");const box=$("history");
 if(!h.length){box.innerHTML="<p class='hint'>Nada salvo ainda.</p>";return}box.innerHTML="";
 h.forEach(item=>{const d=document.createElement("div");d.className="hist";
-d.innerHTML="<b></b><div class='hint'></div><button class='secondary'>Abrir estes prompts</button>";
+d.innerHTML="<b></b><div class='hint'></div><button class='secondary'>Abrir este kit</button>";
 d.querySelector("b").textContent=CATS[item.category]||"Produto";d.querySelector(".hint").textContent=item.date;
-d.querySelector("button").onclick=()=>{category=item.category||"universal";hasPhoto=true;generate(false);
-$("outCard").scrollIntoView({behavior:"smooth"})};box.appendChild(d)})}
-$("clearHist").onclick=()=>{localStorage.removeItem("mp_history");renderHistory()};renderHistory();
+d.querySelector("button").onclick=()=>{category=item.category||"universal";hasPhoto=true;generate(false);$("outCard").scrollIntoView({behavior:"smooth"})};box.appendChild(d)})}
+$("clearHist").onclick=()=>{localStorage.removeItem("mp_history");renderHistory()};renderHistory();renderFavs();
 let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="block"});
 $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("installBtn").style.display="none"};
-$("installHint").textContent=window.matchMedia("(display-mode: standalone)").matches?"Aplicativo instalado ✅":"Pra instalar: abre pelo Chrome e toca Instalar aplicativo quando aparecer.";
+$("installHint").textContent=window.matchMedia("(display-mode: standalone)").matches?"Aplicativo instalado ✅":"Pra instalar: abre pelo Chrome e toca Instalar quando aparecer.";
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script>
-</body>
-</html>
+</script></body></html>
